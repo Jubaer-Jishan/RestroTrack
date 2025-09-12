@@ -1,0 +1,185 @@
+﻿<Window x:Class="RestroTrack.Dashboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dashboard" Height="700" Width="1100" Background="White" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Sidebar Button -->
+        <Style x:Key="SidebarButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- Meal Button -->
+        <Style x:Key="MealButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#009966"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Height" Value="40"/>
+        </Style>
+
+        <!-- Table Buttons -->
+        <Style x:Key="TableButtonBase" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Height" Value="100"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <!-- Rectangle Shape -->
+                        <Border CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="Black" BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TableButtonGray" TargetType="Button" BasedOn="{StaticResource TableButtonBase}">
+            <Setter Property="Background" Value="Gray"/>
+        </Style>
+
+        <Style x:Key="TableButtonGreen" TargetType="Button" BasedOn="{StaticResource TableButtonBase}">
+            <Setter Property="Background" Value="#009966"/>
+        </Style>
+
+        <!-- Info Box -->
+        <Style x:Key="InfoBoxStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderBrush" Value="#009966"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="Gray" BlurRadius="8" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <!-- Sidebar -->
+            <ColumnDefinition Width="*"/>
+            <!-- Main Content -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <StackPanel Background="#009966" Grid.Column="0">
+            <TextBlock Text="RestroTrack" Foreground="White" FontSize="22" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,20,0,40"/>
+
+            <Button Content="Dashboard" Style="{StaticResource SidebarButtonStyle}" Background="#007A4D"/>
+            <Button Content="Items" Style="{StaticResource SidebarButtonStyle}"/>
+            <Button Content="Report" Style="{StaticResource SidebarButtonStyle}"/>
+            <Button Content="Settings" Style="{StaticResource SidebarButtonStyle}"/>
+
+            <StackPanel VerticalAlignment="Bottom" Margin="0,20,0,20">
+                <Button Content="Log Out" Background="#006B3C" Foreground="White" 
+                        FontWeight="Bold" BorderThickness="0" Padding="8"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Main Content -->
+        <StackPanel Grid.Column="1" Margin="20">
+
+            <!-- Top Info Section -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Total Sell -->
+                <Border Style="{StaticResource InfoBoxStyle}">
+                    <StackPanel>
+                        <Border Background="#009966" CornerRadius="5,5,0,0" Padding="5">
+                            <TextBlock Text="Total Sell" Foreground="White" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="1,25,589.00" Foreground="Black" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="10"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Total Order -->
+                <Border Style="{StaticResource InfoBoxStyle}" Grid.Column="1">
+                    <StackPanel>
+                        <Border Background="#009966" CornerRadius="5,5,0,0" Padding="5">
+                            <TextBlock Text="Total Order" Foreground="White" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="128" Foreground="Black" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="10"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Top Item -->
+                <Border Style="{StaticResource InfoBoxStyle}" Grid.Column="2">
+                    <StackPanel>
+                        <Border Background="#009966" CornerRadius="5,5,0,0" Padding="5">
+                            <TextBlock Text="Top Item" Foreground="White" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Chicken Grill" Foreground="Black" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="10"/>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+
+            <!-- Meal Buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                <Button Content="Breakfast" Style="{StaticResource MealButtonStyle}" Margin="5"/>
+                <Button Content="Lunch" Style="{StaticResource MealButtonStyle}" Margin="5"/>
+                <Button Content="Dinner" Style="{StaticResource MealButtonStyle}" Margin="5"/>
+            </StackPanel>
+
+            <!-- Table Status -->
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                    <Rectangle Width="20" Height="20" Fill="Gray" Margin="5"/>
+                    <TextBlock Text="Available" Margin="10,0" VerticalAlignment="Center"/>
+                    <Rectangle Width="20" Height="20" Fill="#009966" Margin="5"/>
+                    <TextBlock Text="Booked" Margin="10,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Table Grid -->
+                <UniformGrid Rows="3" Columns="5" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+                    <Button Content="01" Style="{StaticResource TableButtonGray}"/>
+                    <Button Content="02" Style="{StaticResource TableButtonGray}"/>
+                    <Button Content="03" Style="{StaticResource TableButtonGreen}"/>
+                    <Button Content="04" Style="{StaticResource TableButtonGray}"/>
+                    <Button Content="05" Style="{StaticResource TableButtonGreen}"/>
+
+                    <Button Content="06" Style="{StaticResource TableButtonGray}"/>
+                    <Button Content="07" Style="{StaticResource TableButtonGreen}"/>
+                    <Button Content="08" Style="{StaticResource TableButtonGreen}"/>
+                    <Button Content="09" Style="{StaticResource TableButtonGray}"/>
+                    <Button Content="10" Style="{StaticResource TableButtonGreen}"/>
+
+                    <Button Content="11" Style="{StaticResource TableButtonGray}"/>
+                    <Button Content="12" Style="{StaticResource TableButtonGray}"/>
+                    <Button Content="13" Style="{StaticResource TableButtonGreen}"/>
+                    <Button Content="14" Style="{StaticResource TableButtonGray}"/>
+                    <Button Content="15" Style="{StaticResource TableButtonGreen}"/>
+                </UniformGrid>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
